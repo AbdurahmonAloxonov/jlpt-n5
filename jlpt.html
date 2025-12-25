@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JLPT N5 Mock Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;     
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #581c87 50%, #0f172a 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .section-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .section-card:hover::before {
+            opacity: 1;
+        }
+
+        .section-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .section-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.5rem;
+        }
+
+        .color1 { background: linear-gradient(135deg, #f87171, #ec4899); }
+        .color2 { background: linear-gradient(135deg, #60a5fa, #06b6d4); }
+        .color3 { background: linear-gradient(135deg, #a78bfa, #ec4899); }
+        .color4 { background: linear-gradient(135deg, #4ade80, #10b981); }
+        .color5 { background: linear-gradient(135deg, #fb923c, #fbbf24); }
+
+        .section-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .section-card p {
+            text-align: center;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .start-btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .start-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .test-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .test-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .timer {
+            font-size: 2rem;
+            font-weight: bold;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .timer.warning {
+            animation: pulse 1s infinite;
+            background: rgba(251, 146, 60, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            transition: width 0.3s ease;
+            background: linear-gradient(135deg, #a78bfa, #ec4899);
+        }
+
+        .question-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+
+        .audio-btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #fb923c, #fbbf24);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(251, 146, 60, 0.4);
+        }
+
+        .audio-btn:active {
+            transform: scale(0.95);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateX(5px);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .nav-buttons button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .nav-buttons button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .prev-btn {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+        }
+
+        .finish-btn {
+            background: linear-gradient(135deg, #4ade80, #10b981);
+        }
+
+        .results-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .results-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .score-circle {
+            display: inline-block;
+            padding: 30px 50px;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            border-radius: 20px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+        }
+
+        .score-number {
+            font-size: 4rem;
+            font-weight: bold;
+        }
+
+        .answers-review {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .answers-review h3 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .answers-review::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .answers-review::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .answers-review::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .answer-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .answer-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .answer-item.correct {
+            border-left: 4px solid #4ade80;
+        }
+
+        .answer-item.incorrect {
+            border-left: 4px solid #ef4444;
+        }
+
+        .result-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .result-buttons button {
+            flex: 1;
+            padding: 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .result-buttons button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .retry-btn {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+        }
+
+        .home-btn {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .question-text {
+                font-size: 1.4rem;
+            }
+
+            .timer {
+                font-size: 1.5rem;
+            }
+
+            .score-number {
+                font-size: 3rem;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="homeScreen" class="container">
+        <div class="header">
+            <h1>🇯🇵 JLPT N5 Mock Test</h1>
+            <p>To'liq N5 darajasi imtihoni - Muvaffaqiyat tilaymiz!</p>
+        </div>
+
+        <div class="sections-grid">
+            <div class="section-card" onclick="startTest('kanji')">
+                <div class="section-icon color1">📖</div>
+                <h3>Kanji</h3>
+                <p>15 savol - 20 daqiqa</p>
+                <button class="start-btn">Boshlash</button>
+            </div>
+
+            <div class="section-card" onclick="startTest('vocabulary')">
+                <div class="section-icon color2">💬</div>
+                <h3>Vocabulary</h3>
+                <p>20 savol - 25 daqiqa</p>
+                <button class="start-btn">Boshlash</button>
+            </div>
+
+            <div class="section-card" onclick="startTest('grammar')">
+                <div class="section-icon color3">📝</div>
+                <h3>Grammar</h3>
+                <p>20 savol - 30 daqiqa</p>
+                <button class="start-btn">Boshlash</button>
+            </div>
+
+            <div class="section-card" onclick="startTest('reading')">
+                <div class="section-icon color4">📚</div>
+                <h3>Reading</h3>
+                <p>10 savol - 30 daqiqa</p>
+                <button class="start-btn">Boshlash</button>
+            </div>
+
+            <div class="section-card" onclick="startTest('listening')">
+                <div class="section-icon color5">🔊</div>
+                <h3>Listening</h3>
+                <p>15 savol - 25 daqiqa</p>
+                <button class="start-btn">Boshlash</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="testScreen" class="container hidden">
+        <div class="test-header">
+            <div class="test-info">
+                <div>
+                    <h2 id="sectionTitle"></h2>
+                    <p id="questionProgress"></p>
+                </div>
+                <div>
+                    <div class="timer" id="timer">00:00</div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <button id="audioBtn" class="audio-btn hidden" onclick="playAudio()">🔊 Audioni eshitish</button>
+            <div class="question-text" id="questionText"></div>
+            <div class="options" id="optionsContainer"></div>
+            <div class="nav-buttons">
+                <button class="prev-btn" id="prevBtn" onclick="prevQuestion()">⬅ Oldingi</button>
+                <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Keyingi ➡</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="resultsScreen" class="container hidden">
+        <div class="results-header">
+            <h2>🎉 Test yakunlandi!</h2>
+            <p id="sectionName" style="font-size: 1.3rem; margin-top: 10px;"></p>
+            <div class="score-circle">
+                <div class="score-number" id="scorePercent">0%</div>
+                <div id="scoreText" style="font-size: 1.2rem; margin-top: 10px;">0 / 0</div>
+            </div>
+            <p id="passStatus" style="font-size: 1.5rem; font-weight: bold; margin-top: 15px;"></p>
+        </div>
+
+        <div class="answers-review">
+            <h3>📊 Batafsil natijalar</h3>
+            <div id="answersContainer"></div>
+        </div>
+
+        <div class="result-buttons">
+            <button class="retry-btn" onclick="retryTest()">🔄 Qayta urinish</button>
+            <button class="home-btn" onclick="goHome()">🏠 Bosh sahifa</button>
+        </div>
+    </div>
+
+    <script>
+        const testData = {
+            kanji: [
+                {q: '一___月 (bir oy)', options: ['いち', 'ひと', 'いっ', 'はち'], correct: 0},
+                {q: '二___本 (ikki dona)', options: ['に', 'さん', 'よん', 'ご'], correct: 0},
+                {q: '三___ (uchta)', options: ['さん', 'みつ', 'みっつ', 'み'], correct: 2},
+                {q: '日本___ (yaponcha)', options: ['ご', 'じん', 'に', 'で'], correct: 0},
+                {q: '学___ (maktab)', options: ['こう', 'せい', 'しゃ', 'か'], correct: 0},
+                {q: '___曜日 (dushanba)', options: ['月', '火', '水', '木'], correct: 0},
+                {q: '今___ (bugun)', options: ['日', '月', '年', '週'], correct: 0},
+                {q: '___人 (yaponlik)', options: ['日本', '中国', '韓国', 'アメリカ'], correct: 0},
+                {q: '時___ (soat)', options: ['間', '計', '分', '秒'], correct: 0},
+                {q: '___前 (oldin)', options: ['あと', 'うしろ', 'まえ', 'した'], correct: 2},
+                {q: '___後 (keyin)', options: ['あと', 'うしろ', 'まえ', 'した'], correct: 0},
+                {q: '___生 (talaba)', options: ['学', '先', '大', '小'], correct: 0},
+                {q: '___国 (xorijiy mamlakat)', options: ['外', '内', '中', '本'], correct: 0},
+                {q: '___手 (chap qo\'l)', options: ['右', '左', '上', '下'], correct: 1},
+                {q: '___気 (ob-havo)', options: ['天', '空', '雨', '雪'], correct: 0}
+            ],
+            vocabulary: [
+                {q: 'おはよう___', options: ['ございます', 'こんにちは', 'こんばんは', 'さようなら'], correct: 0},
+                {q: 'ありがとう___', options: ['ございます', 'ました', 'です', 'でした'], correct: 0},
+                {q: '"Kechirasiz" bo\'lsa...', options: ['すみません', 'ありがとう', 'おねがいします', 'どういたしまして'], correct: 0},
+                {q: '"Xayrli kech" bo\'lsa...', options: ['おはよう', 'こんにちは', 'こんばんは', 'おやすみ'], correct: 2},
+                {q: '"Iltimos" bo\'lsa...', options: ['どうぞ', 'おねがいします', 'すみません', 'ありがとう'], correct: 1},
+                {q: '"Xayr" bo\'lsa...', options: ['こんにちは', 'ありがとう', 'さようなら', 'おはよう'], correct: 2},
+                {q: '"Ha" bo\'lsa...', options: ['はい', 'いいえ', 'ええ', 'うん'], correct: 0},
+                {q: '"Yo\'q" bo\'lsa...', options: ['はい', 'いいえ', 'ええ', 'うん'], correct: 1},
+                {q: '"Tushundim" bo\'lsa...', options: ['わかりました', 'ごめんなさい', 'すみません', 'どうぞ'], correct: 0},
+                {q: '"Yana bir bor" bo\'lsa...', options: ['もういちど', 'もうすこし', 'もっと', 'また'], correct: 0},
+                {q: 'Kitob yaponcha...', options: ['ほん', 'かみ', 'えんぴつ', 'つくえ'], correct: 0},
+                {q: 'Qalam yaponcha...', options: ['ほん', 'かみ', 'えんぴつ', 'つくえ'], correct: 2},
+                {q: 'Suv yaponcha...', options: ['みず', 'おちゃ', 'コーヒー', 'ジュース'], correct: 0},
+                {q: 'Ovqat yaponcha...', options: ['のみもの', 'たべもの', 'くだもの', 'やさい'], correct: 1},
+                {q: 'Bugun yaponcha...', options: ['きのう', 'きょう', 'あした', 'あさって'], correct: 1},
+                {q: 'Kecha yaponcha...', options: ['きのう', 'きょう', 'あした', 'あさって'], correct: 0},
+                {q: 'Ertaga yaponcha...', options: ['きのう', 'きょう', 'あした', 'あさって'], correct: 2},
+                {q: 'Chiroyli yaponcha...', options: ['きれい', 'きたない', 'おおきい', 'ちいさい'], correct: 0},
+                {q: 'Katta yaponcha...', options: ['きれい', 'きたない', 'おおきい', 'ちいさい'], correct: 2},
+                {q: 'Kichik yaponcha...', options: ['きれい', 'きたない', 'おおきい', 'ちいさい'], correct: 3}
+            ],
+            grammar: [
+                {q: 'わたし___ がくせい です。', options: ['は', 'が', 'を', 'に'], correct: 0},
+                {q: 'これ___ ほん です。', options: ['は', 'が', 'の', 'を'], correct: 0},
+                {q: 'がっこう___ いきます。', options: ['は', 'が', 'を', 'に'], correct: 3},
+                {q: 'ほん___ よみます。', options: ['は', 'が', 'を', 'に'], correct: 2},
+                {q: 'にほんご___ べんきょうします。', options: ['は', 'が', 'を', 'に'], correct: 2},
+                {q: 'わたし___ せんせい___ ほん です。', options: ['は/の', 'が/を', 'を/に', 'に/で'], correct: 0},
+                {q: 'としょかん___ べんきょうします。', options: ['は', 'を', 'で', 'に'], correct: 2},
+                {q: 'ともだち___ あいます。', options: ['は', 'が', 'を', 'に'], correct: 3},
+                {q: 'えき___ ちかい です。', options: ['は', 'が', 'を', 'に'], correct: 1},
+                {q: 'りんご___ すき です。', options: ['は', 'が', 'を', 'に'], correct: 1},
+                {q: 'まいにち 6じ___ おきます。', options: ['は', 'が', 'を', 'に'], correct: 3},
+                {q: 'でんしゃ___ がっこうに いきます。', options: ['は', 'を', 'で', 'に'], correct: 2},
+                {q: 'あした とうきょう___ いきます。', options: ['は', 'が', 'を', 'に'], correct: 3},
+                {q: 'にほんご___ むずかしい___。', options: ['は/です', 'が/です', 'を/です', 'に/です'], correct: 0},
+                {q: 'この ほん___ わたしの です。', options: ['は', 'が', 'を', 'に'], correct: 0},
+                {q: 'せんせい___ しつもん します。', options: ['は', 'が', 'を', 'に'], correct: 3},
+                {q: 'すし___ たべます。', options: ['は', 'が', 'を', 'に'], correct: 2},
+                {q: 'えいが___ みます。', options: ['は', 'が', 'を', 'に'], correct: 2},
+                {q: 'コーヒー___ のみます。', options: ['は', 'が', 'を', 'に'], correct: 2},
+                {q: 'きのう なに___ しましたか。', options: ['は', 'が', 'を', 'に'], correct: 2}
+            ],
+            reading: [
+                {q: 'わたしは がくせい です。まいにち がっこうに いきます。\n\nSavol: Kimdan gap ketmoqda?', options: ['Talabadan', 'Ishchidan', 'O\'qituvchidan', 'Shifokordan'], correct: 0},
+                {q: 'きょうは いい てんき です。あした こうえんに いきます。\n\nSavol: Qachon parkga boradi?', options: ['Bugun', 'Kecha', 'Ertaga', 'Haftada'], correct: 2},
+                {q: 'わたしは まいあさ 7じに おきます。それから あさごはんを たべます。\n\nSavol: Necha soatda turadi?', options: ['6 da', '7 da', '8 da', '9 da'], correct: 1},
+                {q: 'これは わたしの ほん です。あれは せんせいの ほん です。\n\nSavol: U narsa kimniki?', options: ['Talabaning', 'O\'qituvchining', 'Dug\'onamning', 'Ota-onaning'], correct: 1},
+                {q: 'わたしは にほんごを べんきょうします。にほんごは おもしろい です。\n\nSavol: Nimani o\'rganmoqda?', options: ['Ingliz tilini', 'Yapon tilini', 'Xitoy tilini', 'Koreys tilini'], correct: 1},
+                {q: 'がっこうは 9じから 3じまで です。\n\nSavol: Maktab qachongacha?', options: ['Soat 2 gacha', 'Soat 3 gacha', 'Soat 4 gacha', 'Soat 5 gacha'], correct: 1},
+                {q: 'わたしの へやは ちいさい です。でも きれい です。\n\nSavol: Xona qanday?', options: ['Katta', 'Kichik', 'Harom', 'Qorong\'i'], correct: 1},
+                {q: 'まいにち でんしゃで がっこうに いきます。でんしゃは べんり です。\n\nSavol: Qanday transport?', options: ['Avtobus', 'Poyezd', 'Mashina', 'Velosiped'], correct: 1},
+                {q: 'この レストランの りょうりは おいしい です。よく ここに きます。\n\nSavol: Taom qanday?', options: ['Mazali', 'Achchiq', 'Sho\'r', 'Yoqimsiz'], correct: 0},
+                {q: 'わたしは ともだちと えいがを みます。えいがは たのしい です。\n\nSavol: Kim bilan boradi?', options: ['Yolg\'iz', 'Do\'stlar bilan', 'Oila bilan', 'O\'qituvchi bilan'], correct: 1}
+            ],
+            listening: [
+                {q: 'おはよう ございます\n\nBu nimani anglatadi?', options: ['Xayrli tong', 'Xayrli kech', 'Xayr', 'Rahmat'], correct: 0, audio: 'おはよう ございます'},
+                {q: 'ありがとう ございます\n\nBu nimani anglatadi?', options: ['Kechirasiz', 'Iltimos', 'Rahmat', 'Xayr'], correct: 2, audio: 'ありがとう ございます'},
+                {q: 'すみません\n\nBu nimani anglatadi?', options: ['Kechirasiz', 'Rahmat', 'Iltimos', 'Xayr'], correct: 0, audio: 'すみません'},
+                {q: 'さようなら\n\nBu nimani anglatadi?', options: ['Salom', 'Rahmat', 'Xayr', 'Kechirasiz'], correct: 2, audio: 'さようなら'},
+                {q: 'こんにちは\n\nBu nimani anglatadi?', options: ['Xayrli tong', 'Assalomu alaykum', 'Xayrli kech', 'Xayr'], correct: 1, audio: 'こんにちは'},
+                {q: 'こんばんは\n\nBu nimani anglatadi?', options: ['Xayrli tong', 'Assalomu alaykum', 'Xayrli kech', 'Xayr'], correct: 2, audio: 'こんばんは'},
+                {q: 'おねがいします\n\nBu nimani anglatadi?', options: ['Iltimos', 'Rahmat', 'Kechirasiz', 'Xayr'], correct: 0, audio: 'おねがいします'},
+                {q: 'どうも ありがとう ございます\n\nBu nimani anglatadi?', options: ['Juda rahmat', 'Kechirasiz', 'Iltimos', 'Xayr'], correct: 0, audio: 'どうも ありがとう ございます'},
+                {q: 'いただきます\n\nOvqat oldidan nima deyiladi?', options: ['いただきます', 'ごちそうさま', 'おいしい', 'たべます'], correct: 0, audio: 'いただきます'},
+                {q: 'ごちそうさまでした\n\nOvqatdan keyin nima deyiladi?', options: ['いただきます', 'ごちそうさま', 'おいしい', 'ありがとう'], correct: 1, audio: 'ごちそうさまでした'},
+                {q: 'いってきます\n\nUydan chiqishda nima deyiladi?', options: ['いってきます', 'ただいま', 'いってらっしゃい', 'おかえり'], correct: 0, audio: 'いってきます'},
+                {q: 'ただいま\n\nUyga qaytganda nima deyiladi?', options: ['いってきます', 'ただいま', 'いってらっしゃい', 'おかえり'], correct: 1, audio: 'ただいま'},
+                {q: 'おやすみなさい\n\nBu nimani anglatadi?', options: ['Xayrli tong', 'Xayrli tun', 'Xayrli kun', 'Xayr'], correct: 1, audio: 'おやすみなさい'},
+                {q: 'わかりました\n\nBu nimani anglatadi?', options: ['Tushundim', 'Bilmayman', 'Kechirasiz', 'Iltimos'], correct: 0, audio: 'わかりました'},
+                {q: 'ごめんなさい\n\nBu nimani anglatadi?', options: ['Rahmat', 'Kechirasiz (uzr)', 'Iltimos', 'Xayr'], correct: 1, audio: 'ごめんなさい'}
+            ]
+        };
+
+        const sectionNames = {
+            kanji: 'Kanji (Xitoy-yapon yozuvi)', 
+            vocabulary: 'Vocabulary (So\'z boyligi)', 
+            grammar: 'Grammar (Grammatika)', 
+            reading: 'Reading (O\'qish)', 
+            listening: 'Listening (Tinglash)'
+        };
+        
+        const sectionTimes = {
+            kanji: 1200,      // 20 daqiqa
+            vocabulary: 1500, // 25 daqiqa
+            grammar: 1800,    // 30 daqiqa
+            reading: 1800,    // 30 daqiqa
+            listening: 1500   // 25 daqiqa
+        };
+        
+        let currentSection = '';
+        let currentQuestionIndex = 0;
+        let answers = {};
+        let timeLeft = 0;
+        let timerInterval = null;
+
+        function startTest(section) {
+            currentSection = section;
+            currentQuestionIndex = 0;
+            answers = {};
+            timeLeft = sectionTimes[section];
+            
+            document.getElementById('homeScreen').classList.add('hidden');
+            document.getElementById('testScreen').classList.remove('hidden');
+            document.getElementById('resultsScreen').classList.add('hidden');
+            
+            document.getElementById('sectionTitle').textContent = sectionNames[section];
+            loadQuestion();
+            startTimer();
+        }
+
+        function loadQuestion() {
+            const questions = testData[currentSection];
+            const question = questions[currentQuestionIndex];
+            
+            document.getElementById('questionProgress').textContent = 
+                `Savol ${currentQuestionIndex + 1} / ${questions.length}`;
+            document.getElementById('questionText').textContent = question.q;
+            
+            const progressPercent = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progressPercent + '%';
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, i) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                if (answers[currentQuestionIndex] === i) {
+                    optionDiv.classList.add('selected');
+                }
+                optionDiv.textContent = String.fromCharCode(65 + i) + '. ' + option;
+                optionDiv.onclick = () => selectAnswer(i);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            const audioBtn = document.getElementById('audioBtn');
+            if (currentSection === 'listening' && question.audio) {
+                audioBtn.classList.remove('hidden');
+            } else {
+                audioBtn.classList.add('hidden');
+            }
+            
+            const prevBtn = document.getElementById('prevBtn');
+            prevBtn.style.display = currentQuestionIndex === 0 ? 'none' : 'block';
+            
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtn.className = 'finish-btn';
+                nextBtn.textContent = '✓ Testni yakunlash';
+                nextBtn.onclick = finishTest;
+            } else {
+                nextBtn.className = 'next-btn';
+                nextBtn.textContent = 'Keyingi ➡';
+                nextBtn.onclick = nextQuestion;
+            }
+        }
+
+        function selectAnswer(index) {
+            answers[currentQuestionIndex] = index;
+            loadQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            const questions = testData[currentSection];
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            }
+        }
+
+        function playAudio() {
+            const questions = testData[currentSection];
+            const question = questions[currentQuestionIndex];
+            if (question.audio) {
+                const utterance = new SpeechSynthesisUtterance(question.audio);
+                utterance.lang = 'ja-JP';
+                utterance.rate = 1;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function startTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimer();
+                if (timeLeft <= 0) {
+                    finishTest();
+                }
+            }, 1000);
+            updateTimer();
+        }
+
+        function updateTimer() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const timerElement = document.getElementById('timer');
+            timerElement.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            
+            // Vaqt 1 daqiqadan kam bo'lsa ogohlantirish
+            if (timeLeft <= 60) {
+                timerElement.classList.add('warning');
+            } else {
+                timerElement.classList.remove('warning');
+            }
+        }
+
+        function finishTest() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            const questions = testData[currentSection];
+            let correct = 0;
+            
+            for (let i = 0; i < questions.length; i++) {
+                if (answers[i] === questions[i].correct) {
+                    correct++;
+                }
+            }
+            
+            const total = questions.length;
+            const percentage = Math.round((correct / total) * 100);
+            const passed = percentage >= 60;
+            
+            document.getElementById('testScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+            
+            document.getElementById('sectionName').textContent = sectionNames[currentSection];
+            document.getElementById('scorePercent').textContent = percentage + '%';
+            document.getElementById('scoreText').textContent = `${correct} / ${total} to'g'ri`;
+            
+            const passStatus = document.getElementById('passStatus');
+            if (passed) {
+                passStatus.textContent = '🎉 Tabriklaymiz! Siz imtihondan o\'tdingiz!';
+                passStatus.style.color = '#4ade80';
+            } else {
+                passStatus.textContent = '📚 Yana bir bor harakat qiling! (O\'tish bali: 60%)';
+                passStatus.style.color = '#fb923c';
+            }
+            
+            const answersContainer = document.getElementById('answersContainer');
+            answersContainer.innerHTML = '';
+            
+            for (let i = 0; i < questions.length; i++) {
+                const q = questions[i];
+                const isCorrect = answers[i] === q.correct;
+                
+                const answerDiv = document.createElement('div');
+                answerDiv.className = `answer-item ${isCorrect ? 'correct' : 'incorrect'}`;
+                
+                const questionText = q.q.split('\n')[0];
+                const userAnswer = answers[i] !== undefined ? q.options[answers[i]] : 'Javob berilmagan';
+                const correctAnswer = q.options[q.correct];
+                const icon = isCorrect ? '✅' : '❌';
+                
+                let correctHtml = '';
+                if (!isCorrect) {
+                    correctHtml = `<p style="color: #4ade80; margin-top: 5px;">✓ To'g'ri javob: ${correctAnswer}</p>`;
+                }
+                
+                answerDiv.innerHTML = `
+                    <div style="display: flex; gap: 15px;">
+                        <div style="font-size: 1.5rem;">${icon}</div>
+                        <div style="flex: 1;">
+                            <p style="font-weight: bold; margin-bottom: 10px;">
+                                ${i + 1}. ${questionText}
+                            </p>
+                            <p style="color: ${isCorrect ? '#4ade80' : '#fb923c'};">
+                                Sizning javobingiz: ${userAnswer}
+                            </p>
+                            ${correctHtml}
+                        </div>
+                    </div>
+                `;
+                
+                answersContainer.appendChild(answerDiv);
+            }
+        }
+
+        function retryTest() {
+            startTest(currentSection);
+        }
+
+        function goHome() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            document.getElementById('homeScreen').classList.remove('hidden');
+            document.getElementById('testScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
